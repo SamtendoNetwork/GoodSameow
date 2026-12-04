@@ -143,7 +143,7 @@ class TicketPanelView(discord.ui.View):
 async def send_embed(interaction: discord.Interaction):
     embed = discord.Embed(
         title="Support Tickets",
-        description="Click the button below to open a support ticket.\n\nPlease note that all messages in tickets will be saved for safety purposes. If you do not consent to this, simply ask to close the ticket.",
+        description="Click the button below to open a support ticket.\n\nPlease note that all messages in tickets will be saved for safety purposes. If you do not consent to this, do not open a ticket.",
         color=discord.Color.blurple(),
     )
     await interaction.channel.send(embed=embed, view=TicketPanelView())
