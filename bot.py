@@ -13,6 +13,7 @@ load_dotenv()
 TOKEN = os.getenv("TOKEN")
 GUILD_ID = os.getenv("GUILD_ID")
 TICKET_CATEGORY_ID = os.getenv("TICKET_CATEGORY_ID")
+OWNER_ID = os.getenv("OWNER_ID")
 
 STAFF_ROLE_ID = 1512466821285154917
 LOG_CHANNEL_ID = 1466887266575319164
@@ -124,7 +125,7 @@ class TicketPanelView(discord.ui.View):
 
         welcome_embed = discord.Embed(
             title="Ticket Created",
-            description=f"Welcome, {member.mention}! Please describe your issue and a member of staff will be with you shortly.",
+            description=f"Welcome, {member.mention}! Please describe your issue and a member of staff will be with you shortly.\n\nPlease note that all messages in tickets will be saved for safety purposes. If you do not consent to this, simply ask to close the ticket.",
             color=discord.Color.green(),
         )
 
@@ -142,7 +143,7 @@ class TicketPanelView(discord.ui.View):
 async def send_embed(interaction: discord.Interaction):
     embed = discord.Embed(
         title="Support Tickets",
-        description="Click the button below to open a support ticket.",
+        description="Click the button below to open a support ticket.\n\nPlease note that all messages in tickets will be saved for safety purposes. If you do not consent to this, simply ask to close the ticket.",
         color=discord.Color.blurple(),
     )
     await interaction.channel.send(embed=embed, view=TicketPanelView())
