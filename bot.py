@@ -144,7 +144,7 @@ async def send_embed(interaction: discord.Interaction):
     embed = discord.Embed(
         title="Support Tickets",
         description="Click the button below to open a support ticket.\n\nPlease note that all messages in tickets will be saved for safety purposes. If you do not consent to this, do not open a ticket.",
-        color=discord.Color.blurple(),
+        color=discord.Color.green(),
     )
     await interaction.channel.send(embed=embed, view=TicketPanelView())
     await interaction.response.send_message("Ticket panel sent.", ephemeral=True)
